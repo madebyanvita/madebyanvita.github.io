@@ -1851,3 +1851,4 @@ body { transition: background-color .4s var(--ease), color .4s var(--ease); }
 .wm .wm-s { font-style: normal; margin-left: 0; }
 .wm-dab { display: none; }
 .wm:hover .wm-mark, .wm:focus-visible .wm-mark { background: var(--lilac); color: #242321; }
+.art figcaption .art-med { display: block; margin-top: .15rem; font: 500 var(--t-xs)/1.3 var(--font-ui); font-style: normal; letter-spacing: .04em; color: var(--graphite-text); }
