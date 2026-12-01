@@ -521,14 +521,6 @@ body { counter-reset: sec 1; }
   --graphite: #7E786F; --graphite-text: #ABA59B; --rule: #3A3733;
   --band: #111010; --on-ink-rule: #2E2C29;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --canvas: #1B1A18; --paper: #262420; --ink: #EEE9E1;
-    --graphite: #7E786F; --graphite-text: #ABA59B; --rule: #3A3733;
-    --band: #111010; --on-ink-rule: #2E2C29;
-  }
-}
 :root[data-theme="dark"] .todo { background: #4A3F1A; color: #FFE8A3; }
 body { transition: background-color .4s var(--ease), color .4s var(--ease); }
 
@@ -602,9 +594,7 @@ body { transition: background-color .4s var(--ease), color .4s var(--ease); }
 }
 /* dark mode: solid brush behind "meaning" (the streak texture lets charcoal show through behind charcoal text) */
 [data-theme="dark"] .brush path { filter: url(#brush-solid); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brush path { filter: url(#brush-solid); } }
 [data-theme="dark"] .brush { top: .04em; bottom: auto; height: 1.1em; right: auto; width: calc(100% + .34em); max-width: none; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brush { top: .04em; bottom: auto; height: 1.1em; right: auto; width: calc(100% + .34em); max-width: none; } }
 
 /* ==========================================================================
    Hero portrait: layered editorial illustration
@@ -640,9 +630,6 @@ body { transition: background-color .4s var(--ease), color .4s var(--ease); }
     scale     1.15s cubic-bezier(.62, 0, .24, 1);
 }
 [data-theme="dark"] .pf-glasses { translate: 0 -143%; rotate: -7deg; scale: .94 .84; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .pf-glasses { translate: 0 -143%; rotate: -7deg; scale: .94 .84; }
-}
 
 /* subtle life: only when the visitor hasn't asked for less motion */
 @media (prefers-reduced-motion: no-preference) {
