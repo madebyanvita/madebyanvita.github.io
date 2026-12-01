@@ -64,12 +64,18 @@
     }
   }
   apply(root.getAttribute('data-theme') || 'light');
-  /* first visit only: a quick glint across the lenses, as a hint that the glasses do something */
+  /* first visit: a glint across the lenses and a lilac halo, hinting the glasses do something.
+     Plays at ~3s, once more at ~12s if the glasses haven't been clicked, then never again.
+     Add ?glint to the address to replay it every few seconds while reviewing. */
   (function () {
+    if (!btn) return;
+    var demo = /[?&]glint\b/.test(location.search);
     var seen; try { seen = localStorage.getItem('tt-hinted'); } catch (e) { seen = '1'; }
-    if (!btn || seen || stored() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setTimeout(function () {
-      if (stored() || window.scrollY > 200) return;
+    if (!demo && (seen || stored() || window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var clicked = false;
+    btn.addEventListener('click', function () { clicked = true; });
+    function play() {
+      if (btn.classList.contains('tt-hint')) return;
       var svg = btn.querySelector('svg'), ns = 'http://www.w3.org/2000/svg';
       var defs = document.createElementNS(ns, 'defs'), clip = document.createElementNS(ns, 'clipPath');
       clip.setAttribute('id', 'tt-clip');
@@ -80,13 +86,22 @@
       });
       defs.appendChild(clip); svg.insertBefore(defs, svg.firstChild);
       var g = document.createElementNS(ns, 'g'); g.setAttribute('clip-path', 'url(#tt-clip)');
-      var bar = document.createElementNS(ns, 'rect');
-      bar.setAttribute('class', 'tt-glint'); bar.setAttribute('x', -7); bar.setAttribute('y', -3); bar.setAttribute('width', 4); bar.setAttribute('height', 18);
-      g.appendChild(bar); svg.appendChild(g);
+      [['tt-glint', -9, 6], ['tt-glint tt-glint--thin', -14, 2]].forEach(function (b) {
+        var bar = document.createElementNS(ns, 'rect');
+        bar.setAttribute('class', b[0]); bar.setAttribute('x', b[1]); bar.setAttribute('y', -3); bar.setAttribute('width', b[2]); bar.setAttribute('height', 18);
+        g.appendChild(bar);
+      });
+      svg.appendChild(g);
       btn.classList.add('tt-hint');
+      setTimeout(function () { btn.classList.remove('tt-hint'); g.remove(); defs.remove(); }, 1700);
+    }
+    if (demo) { setTimeout(play, 1200); setInterval(play, 4000); return; }
+    setTimeout(function () {
+      if (stored() || window.scrollY > 200) return;
       try { localStorage.setItem('tt-hinted', '1'); } catch (e) {}
-      setTimeout(function () { btn.classList.remove('tt-hint'); g.remove(); defs.remove(); }, 1600);
-    }, 2500);
+      play();
+      setTimeout(function () { if (!clicked && !stored() && window.scrollY <= 200) play(); }, 9000);
+    }, 3000);
   })();
   if (btn) btn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
