@@ -49,6 +49,12 @@
   var root = document.documentElement;
   var btn = document.querySelector('.theme-toggle');
   var meta = document.querySelector('meta[name="theme-color"]');
+  var label = null;
+  if (btn) {   /* a styled label instead of the slow native tooltip */
+    btn.removeAttribute('title');
+    label = document.createElement('span'); label.className = 'tt-label'; label.setAttribute('aria-hidden', 'true');
+    btn.appendChild(label);
+  }
   function stored() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
   function apply(theme, fromToggle) {
     var was = root.getAttribute('data-theme');
@@ -56,7 +62,7 @@
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#1B1A18' : '#F4F1EB');
     if (btn) {
       btn.setAttribute('aria-pressed', String(theme === 'dark'));
-      btn.setAttribute('title', theme === 'dark' ? 'Lights on' : 'Lights off');
+      if (label) label.textContent = theme === 'dark' ? 'Lights on?' : 'Lights off?';
     }
     if (was === 'dark' && theme === 'light' && fromToggle) {   // sunglasses back on
       root.classList.add('glasses-return');
@@ -65,7 +71,7 @@
   }
   apply(root.getAttribute('data-theme') || 'light');
   /* first visit: a glint across the lenses and a lilac halo, hinting the glasses do something.
-     Plays at ~3s, once more at ~12s if the glasses haven't been clicked, then never again.
+     Plays once, at ~4.5s, after the headline has drawn in, then never again.
      Add ?glint to the address to replay it every few seconds while reviewing. */
   (function () {
     if (!btn) return;
@@ -93,15 +99,14 @@
       });
       svg.appendChild(g);
       btn.classList.add('tt-hint');
-      setTimeout(function () { btn.classList.remove('tt-hint'); g.remove(); defs.remove(); }, 1700);
+      setTimeout(function () { g.remove(); defs.remove(); }, 1700); setTimeout(function () { btn.classList.remove('tt-hint'); }, 2600);
     }
-    if (demo) { setTimeout(play, 1200); setInterval(play, 4000); return; }
+    if (demo) { setTimeout(play, 1200); setInterval(play, 4500); return; }
     setTimeout(function () {
-      if (stored() || window.scrollY > 200) return;
+      if (clicked || stored() || window.scrollY > 200) return;
       try { localStorage.setItem('tt-hinted', '1'); } catch (e) {}
       play();
-      setTimeout(function () { if (!clicked && !stored() && window.scrollY <= 200) play(); }, 9000);
-    }, 3000);
+    }, 4500);
   })();
   if (btn) btn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
