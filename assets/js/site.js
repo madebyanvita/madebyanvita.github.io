@@ -64,6 +64,30 @@
     }
   }
   apply(root.getAttribute('data-theme') || 'light');
+  /* first visit only: a quick glint across the lenses, as a hint that the glasses do something */
+  (function () {
+    var seen; try { seen = localStorage.getItem('tt-hinted'); } catch (e) { seen = '1'; }
+    if (!btn || seen || stored() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setTimeout(function () {
+      if (stored() || window.scrollY > 200) return;
+      var svg = btn.querySelector('svg'), ns = 'http://www.w3.org/2000/svg';
+      var defs = document.createElementNS(ns, 'defs'), clip = document.createElementNS(ns, 'clipPath');
+      clip.setAttribute('id', 'tt-clip');
+      [1, 15].forEach(function (x) {
+        var r = document.createElementNS(ns, 'rect');
+        r.setAttribute('x', x); r.setAttribute('y', 1.5); r.setAttribute('width', 10); r.setAttribute('height', 8.5); r.setAttribute('rx', 3.6);
+        clip.appendChild(r);
+      });
+      defs.appendChild(clip); svg.insertBefore(defs, svg.firstChild);
+      var g = document.createElementNS(ns, 'g'); g.setAttribute('clip-path', 'url(#tt-clip)');
+      var bar = document.createElementNS(ns, 'rect');
+      bar.setAttribute('class', 'tt-glint'); bar.setAttribute('x', -7); bar.setAttribute('y', -3); bar.setAttribute('width', 4); bar.setAttribute('height', 18);
+      g.appendChild(bar); svg.appendChild(g);
+      btn.classList.add('tt-hint');
+      try { localStorage.setItem('tt-hinted', '1'); } catch (e) {}
+      setTimeout(function () { btn.classList.remove('tt-hint'); g.remove(); defs.remove(); }, 1600);
+    }, 2500);
+  })();
   if (btn) btn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', next); } catch (e) {}
