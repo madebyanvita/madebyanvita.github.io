@@ -1860,5 +1860,7 @@ body { transition: background-color .4s var(--ease), color .4s var(--ease); }
 .hero-portrait { cursor: pointer; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .hero-portrait:hover .pf-glasses { translate: 0 -16%; rotate: -4deg; transition-duration: .45s; }
-  [data-theme="dark"] .hero-portrait:hover .pf-glasses { translate: 0 -128%; rotate: -4deg; }
+  [data-theme="dark"] .hero-portrait:hover .pf-glasses { translate: 0 -112%; rotate: -1deg; scale: .97 .92; }
 }
+.site-nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--lilac); text-decoration-thickness: 3px; text-underline-offset: .35em; }
+.site-nav a:hover { text-underline-offset: .35em; }

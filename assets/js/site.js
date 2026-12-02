@@ -312,3 +312,28 @@
     sync();
   });
 })();
+
+/* homepage: underline the menu item for the section in view */
+(function () {
+  if (!document.querySelector('.hero-portrait') || !('IntersectionObserver' in window)) return;
+  var links = {}, order = [];
+  document.querySelectorAll('.site-nav a[href^="#"]').forEach(function (a) {
+    var id = a.getAttribute('href').slice(1), el = document.getElementById(id);
+    if (el) { links[id] = a; order.push(el); }
+  });
+  var visible = {};
+  function mark() {
+    var current = null;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact';
+    else order.forEach(function (el) { if (visible[el.id]) current = el.id; });
+    Object.keys(links).forEach(function (id) {
+      if (id === current) links[id].setAttribute('aria-current', 'location'); else links[id].removeAttribute('aria-current');
+    });
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    mark();
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  order.forEach(function (el) { io.observe(el); });
+  window.addEventListener('scroll', mark, { passive: true });
+})();
