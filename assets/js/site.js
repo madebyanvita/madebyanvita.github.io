@@ -71,13 +71,13 @@
   }
   apply(root.getAttribute('data-theme') || 'light');
   /* first visit: a glint across the lenses and a lilac halo, hinting the glasses do something.
-     Plays once, at ~4.5s, after the headline has drawn in, then never again.
+     On the homepage, plays once per visit, at ~4.5s, after the headline has drawn in.
      Add ?glint to the address to replay it every few seconds while reviewing. */
   (function () {
     if (!btn) return;
     var demo = /[?&]glint\b/.test(location.search);
-    var seen; try { seen = localStorage.getItem('tt-hinted'); } catch (e) { seen = '1'; }
-    if (!demo && (seen || stored() || window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var seen; try { seen = sessionStorage.getItem('tt-hinted'); } catch (e) { seen = '1'; }
+    if (!demo && (!document.querySelector('.hero-portrait') || seen || stored() || window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
     var clicked = false;
     btn.addEventListener('click', function () { clicked = true; });
     function play() {
@@ -104,10 +104,13 @@
     if (demo) { setTimeout(play, 1200); setInterval(play, 4500); return; }
     setTimeout(function () {
       if (clicked || stored() || window.scrollY > 200) return;
-      try { localStorage.setItem('tt-hinted', '1'); } catch (e) {}
+      try { sessionStorage.setItem('tt-hinted', '1'); } catch (e) {}
       play();
     }, 4500);
   })();
+  /* the portrait is a second switch: click it to push the glasses up or bring them back */
+  var portrait = document.querySelector('.hero-portrait');
+  if (portrait && btn) portrait.addEventListener('click', function () { btn.click(); });
   if (btn) btn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', next); } catch (e) {}
