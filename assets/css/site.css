@@ -1872,3 +1872,33 @@ body { transition: background-color .4s var(--ease), color .4s var(--ease); }
   [data-theme="dark"] .pf-stars .st { animation: pf-twinkle 2.6s ease-in-out var(--d) infinite; }
 }
 @keyframes pf-twinkle { 0%, 100% { opacity: .35; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.15); } }
+
+/* end-of-case-study reaction and the homepage "what stuck" prompt: quiet, one tap */
+.react { margin: var(--s-4) 0 var(--s-3); padding: 1.1rem 1.2rem; border: 1px dashed var(--graphite); border-radius: .8rem; display: grid; gap: .7rem; }
+.react-q, .stuck-q { margin: 0; font: 400 var(--t-lg)/1.2 var(--font-display); }
+.react-opts, .stuck-opts { display: flex; flex-wrap: wrap; gap: .45rem; }
+.react-opts button, .stuck-opts button { font: 600 var(--t-sm)/1 var(--font-ui); padding: .6rem .9rem; border-radius: 99rem; border: 1px solid var(--rule); background: var(--canvas); color: var(--ink); cursor: pointer; transition: background .2s, border-color .2s, transform .25s cubic-bezier(.34,1.56,.64,1), opacity .2s; }
+.react-opts button:hover:not(:disabled), .stuck-opts button:hover { border-color: var(--lilac); background: color-mix(in srgb, var(--lilac) 22%, var(--canvas)); }
+.react-opts button[aria-pressed="true"], .stuck-opts button[aria-pressed="true"] { background: var(--lilac); border-color: var(--lilac); color: #242321; transform: scale(1.04); }
+.react.is-done button:not([aria-pressed="true"]) { opacity: .45; cursor: default; }
+.react-opts button:focus-visible, .stuck-opts button:focus-visible, .stuck-note:focus-visible { outline: 2px solid var(--lilac); outline-offset: 2px; }
+.react-thanks, .stuck-thanks { margin: 0; min-height: 1.2em; font-size: var(--t-sm); color: var(--graphite-text); }
+.stuck { margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--on-ink-rule, rgba(255,255,255,.12)); display: grid; gap: .7rem; max-width: 40rem; }
+.on-ink .stuck-q { color: var(--on-ink); }
+.on-ink .stuck-opts button { background: transparent; color: var(--on-ink); border-color: color-mix(in srgb, var(--on-ink) 28%, transparent); }
+.on-ink .stuck-opts button:hover { border-color: var(--lilac); background: color-mix(in srgb, var(--lilac) 18%, transparent); }
+.on-ink .stuck-opts button[aria-pressed="true"] { background: var(--lilac); color: #242321; }
+.on-ink .stuck-thanks { color: var(--on-ink-muted); }
+.stuck-note { justify-self: start; color: var(--on-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--lilac); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.react-note { justify-self: start; font-size: var(--t-sm); font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--lilac); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.react-note:focus-visible { outline: 2px solid var(--lilac); outline-offset: 2px; }
+.react-thanks:empty, .stuck-thanks:empty { display: none; }
+/* the reaction sits after "Next case study", as a quiet sign-off with its own key line */
+.react { margin: var(--s-5) 0 0; padding: var(--s-3) 0 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0; grid-template-columns: minmax(0, 1fr); gap: .8rem 2rem; align-items: center; }
+@media (min-width: 52rem) {
+  .react { grid-template-columns: auto minmax(0, 1fr); }
+  .react-q { grid-column: 1; }
+  .react-opts { grid-column: 2; justify-content: flex-end; }
+  .react-thanks, .react-note { grid-column: 1 / -1; justify-self: end; }
+}
+.react { margin: var(--s-5) 0 var(--s-2); }

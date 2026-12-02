@@ -337,3 +337,39 @@
   order.forEach(function (el) { io.observe(el); });
   window.addEventListener('scroll', mark, { passive: true });
 })();
+
+/* light, optional feedback: one tap, sent to Google Analytics as an anonymous event, never a pop-up */
+(function () {
+  function track(name, params) { if (typeof window.gtag === 'function') window.gtag('event', name, params); }
+  var page = location.pathname.split('/').pop().replace('.html', '') || 'home';
+  document.querySelectorAll('[data-react]').forEach(function (box) {
+    var thanks = box.querySelector('.react-thanks');
+    var note = box.querySelector('.react-note'), title = document.title.split(' · ')[0];
+    if (note) {
+      note.href = 'mailto:anvita.sodhi@gmail.com?subject=' + encodeURIComponent('A note about ' + title);
+      note.addEventListener('click', function () { track('note_click', { case_study: page }); });
+    }
+    box.querySelectorAll('[data-r]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (box.classList.contains('is-done')) return;
+        box.querySelectorAll('[data-r]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); o.disabled = true; });
+        box.classList.add('is-done');
+        thanks.textContent = 'Thank you! That helps.';
+        track('case_reaction', { case_study: page, reaction: b.dataset.r });
+      });
+    });
+  });
+  document.querySelectorAll('[data-stuck]').forEach(function (box) {
+    var thanks = box.querySelector('.stuck-thanks');
+    box.querySelectorAll('[data-s]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-pressed') === 'true') return;
+        b.setAttribute('aria-pressed', 'true');
+        thanks.textContent = 'Noted, thank you!';
+        track('stuck_with', { item: b.dataset.s });
+      });
+    });
+    var note = box.querySelector('.stuck-note');
+    if (note) note.addEventListener('click', function () { track('note_click', {}); });
+  });
+})();
